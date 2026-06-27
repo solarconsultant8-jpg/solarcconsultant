@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Consultant – సూర్యశక్తి నిపుణులు</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #F5A623;
+    --solar-deep: #E07B00;
+    --sky: #0A1628;
+    --sky-mid: #0D2244;
+    --sky-light: #1A3A6B;
+    --leaf: #2ECC71;
+    --leaf-dark: #1A7A45;
+    --cream: #FFF9F0;
+    --white: #FFFFFF;
+    --text-muted: #8FA3C4;
+    --panel-gray: #1E3254;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+    background: var(--sky);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(245,166,35,0.2);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--sun);
+    text-decoration: none;
+  }
+  .logo-icon { font-size: 1.8rem; }
+  nav ul { display: flex; list-style: none; gap: 2px; }
+  nav ul li a {
+    display: block; padding: 8px 14px;
+    color: #CBD5E8; text-decoration: none;
+    font-size: 0.82rem; font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  nav ul li a:hover { color: var(--sun); background: rgba(245,166,35,0.1); }
+  .nav-cta {
+    background: var(--sun) !important; color: var(--sky) !important;
+    font-weight: 600 !important; padding: 8px 18px !important;
+  }
+  .nav-cta:hover { background: var(--solar-deep) !important; }
+
+  /* PAGE SECTIONS */
+  section {
+    min-height: 100vh;
+    padding: 100px 8% 80px;
+    position: relative;
+  }
+
+  /* ======================== PAGE 1 – HERO ======================== */
+  #hero {
+    display: flex; align-items: center;
+    background: radial-gradient(ellipse at 70% 40%, rgba(245,166,35,0.15) 0%, transparent 60%),
+                linear-gradient(135deg, var(--sky) 0%, var(--sky-mid) 100%);
+    overflow: hidden;
+    padding-top: 140px;
+  }
+  .hero-bg-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 60px,
+      rgba(245,166,35,0.03) 60px,
+      rgba(245,166,35,0.03) 61px
+    );
+  }
+  .hero-content { max-width: 620px; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.4);
+    color: var(--sun); padding: 6px 16px; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero-content h1 .accent { color: var(--sun); }
+  .hero-telugu {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--sun); margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: #A8BFDB;
+    line-height: 1.75; margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sun); color: var(--sky);
+    padding: 15px 32px; border-radius: 8px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none; display: inline-block;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(245,166,35,0.35);
+  }
+  .btn-primary:hover { background: var(--solar-deep); transform: translateY(-2px); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.3); color: var(--white);
+    padding: 13px 30px; border-radius: 8px;
+    font-weight: 600; font-size: 1rem;
+    text-decoration: none; display: inline-block;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--sun); color: var(--sun); }
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    width: min(500px, 45vw);
+  }
+  .sun-ring {
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.25) 0%, rgba(245,166,35,0.08) 50%, transparent 70%);
+    display: flex; align-items: center; justify-content: center;
+    animation: pulse 4s ease-in-out infinite;
+    position: relative;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.85; }
+  }
+  .sun-core {
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, #FFD65C 0%, #F5A623 50%, #E07B00 100%);
+    font-size: 80px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 80px rgba(245,166,35,0.6);
+  }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--sun); font-weight: 900;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ======================== DASHBOARD ======================== */
+  #dashboard {
+    background:
+      linear-gradient(160deg, rgba(46,204,113,0.08), transparent 38%),
+      linear-gradient(135deg, var(--sky-mid) 0%, var(--sky) 100%);
+    min-height: auto;
+  }
+  .dashboard-shell {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .dashboard-panel {
+    background: rgba(30,50,84,0.76);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.22);
+  }
+  .dashboard-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .metric-tile {
+    background: rgba(10,22,40,0.58);
+    border: 1px solid rgba(245,166,35,0.16);
+    border-radius: 8px;
+    padding: 18px;
+    min-height: 118px;
+  }
+  .metric-label {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .metric-value {
+    font-family: 'Playfair Display', serif;
+    color: var(--sun);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 900;
+    line-height: 1;
+  }
+  .metric-note {
+    color: #A8BFDB;
+    font-size: 0.78rem;
+    margin-top: 8px;
+  }
+  .project-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .project-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: center;
+    background: rgba(10,22,40,0.54);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .project-row strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  .project-row span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+  .status-pill {
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .status-pill.live { background: rgba(46,204,113,0.16); color: #85E9B0; }
+  .status-pill.install { background: rgba(245,166,35,0.16); color: var(--sun); }
+  .status-pill.survey { background: rgba(168,191,219,0.16); color: #CBD5E8; }
+  .dashboard-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+    color: var(--sky);
+    background: var(--sun);
+    border-radius: 8px;
+    padding: 13px 18px;
+    text-decoration: none;
+    font-weight: 800;
+    border: 0;
+    cursor: pointer;
+  }
+  .dashboard-action:hover { background: var(--solar-deep); }
+
+  /* ======================== PAGE 2 – WHY SOLAR ======================== */
+  #why-solar {
+    background: var(--sky-mid);
+  }
+  .section-eyebrow {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--sun); font-weight: 600; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1.25; margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--text-muted); font-size: 1rem;
+    line-height: 1.7; max-width: 560px; margin-bottom: 60px;
+  }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .benefit-card {
+    background: var(--sky);
+    border: 1px solid rgba(245,166,35,0.15);
+    border-radius: 16px; padding: 32px;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .benefit-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--sun), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .benefit-card:hover { border-color: rgba(245,166,35,0.4); transform: translateY(-4px); }
+  .benefit-card:hover::before { opacity: 1; }
+  .benefit-icon { font-size: 2.5rem; margin-bottom: 20px; }
+  .benefit-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+  .benefit-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
+
+  /* ======================== PAGE 3 – SERVICES ======================== */
+  #services {
+    background: var(--sky);
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--panel-gray);
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .service-header {
+    background: linear-gradient(135deg, var(--sky-light), var(--panel-gray));
+    padding: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .service-header .sicon { font-size: 3rem; margin-bottom: 16px; display: block; }
+  .service-header h3 { font-size: 1.25rem; font-weight: 700; }
+  .service-header .telugu-label {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    color: var(--sun); font-size: 0.9rem; margin-top: 4px;
+  }
+  .service-body { padding: 28px 32px; }
+  .service-body p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+  .service-features { list-style: none; }
+  .service-features li {
+    color: #A8BFDB; font-size: 0.85rem; padding: 5px 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-features li::before { content: '✓'; color: var(--leaf); font-weight: 700; }
+  .detail-button {
+    margin-top: 20px;
+    width: 100%;
+    border: 1px solid rgba(245,166,35,0.35);
+    background: rgba(245,166,35,0.12);
+    color: var(--sun);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .detail-button:hover {
+    background: var(--sun);
+    color: var(--sky);
+  }
+
+  /* ======================== PAGE 4 – SUBSIDY ======================== */
+  #subsidy {
+    background: linear-gradient(135deg, var(--sky-mid) 0%, var(--sky) 100%);
+  }
+  .subsidy-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .subsidy-visual {
+    background: var(--panel-gray);
+    border-radius: 24px; padding: 40px;
+    border: 1px solid rgba(245,166,35,0.2);
+    text-align: center;
+  }
+  .big-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; color: var(--sun); font-weight: 900; line-height: 1;
+  }
+  .big-label { color: var(--text-muted); font-size: 1rem; margin-top: 8px; margin-bottom: 32px; }
+  .subsidy-tiers { text-align: left; }
+  .tier {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .tier:last-child { border-bottom: none; }
+  .tier-name { font-size: 0.9rem; color: #CBD5E8; }
+  .tier-telugu { font-family: 'Noto Sans Telugu', sans-serif; font-size: 0.8rem; color: var(--text-muted); }
+  .tier-amount { font-size: 1.1rem; font-weight: 700; color: var(--sun); }
+  .subsidy-info ul { list-style: none; }
+  .subsidy-info ul li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #A8BFDB; font-size: 0.95rem;
+    display: flex; gap: 12px;
+  }
+  .subsidy-info ul li .li-icon { color: var(--leaf); flex-shrink: 0; }
+
+  /* ======================== PAGE 5 – HOW IT WORKS ======================== */
+  #process {
+    background: var(--sky-mid);
+  }
+  .steps-container { position: relative; max-width: 700px; margin: 0 auto; }
+  .step {
+    display: flex; gap: 24px; margin-bottom: 48px; position: relative;
+  }
+  .step-num {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--sun), var(--solar-deep));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 900; color: var(--sky);
+  }
+  .step-line {
+    position: absolute; left: 25px; top: 52px; bottom: -48px;
+    width: 2px; background: linear-gradient(to bottom, rgba(245,166,35,0.4), transparent);
+  }
+  .step:last-child .step-line { display: none; }
+  .step-content h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+  .step-content .step-telugu {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    color: var(--sun); font-size: 0.85rem; margin-bottom: 8px;
+  }
+  .step-content p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
+
+  /* ======================== PAGE 6 – CALCULATOR ======================== */
+  #calculator {
+    background: var(--sky);
+  }
+  .calc-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+  }
+  .calc-form {
+    background: var(--panel-gray);
+    border-radius: 20px; padding: 40px;
+    border: 1px solid rgba(245,166,35,0.15);
+  }
+  .calc-form h3 { font-size: 1.3rem; margin-bottom: 28px; }
+  .form-group { margin-bottom: 24px; }
+  .form-group label {
+    display: block; font-size: 0.85rem; color: #A8BFDB;
+    margin-bottom: 8px; font-weight: 500;
+  }
+  .form-group input, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white); padding: 12px 16px;
+    border-radius: 8px; font-size: 1rem;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    outline: none; border-color: var(--sun);
+  }
+  .form-group select option {
+    background: var(--sky);
+    color: var(--white);
+  }
+  .calc-result {
+    background: linear-gradient(135deg, var(--sky-light), var(--sky-mid));
+    border-radius: 20px; padding: 40px;
+    border: 1px solid rgba(245,166,35,0.2);
+  }
+  .result-card {
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 12px; padding: 20px;
+    margin-bottom: 16px; text-align: center;
+  }
+  .result-card .rval {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--sun); font-weight: 900;
+  }
+  .result-card .rlabel { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* ======================== PAGE 7 – PRODUCTS ======================== */
+  #products {
+    background: var(--sky-mid);
+  }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--sky);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .product-card:hover { transform: translateY(-6px); border-color: rgba(245,166,35,0.3); }
+  .product-banner {
+    background: linear-gradient(135deg, var(--sky-light), var(--panel-gray));
+    padding: 32px; text-align: center;
+    font-size: 3.5rem;
+  }
+  .product-info { padding: 24px; }
+  .product-info h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .product-telugu {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    color: var(--sun); font-size: 0.8rem; margin-bottom: 12px;
+  }
+  .product-info p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; margin-bottom: 16px; }
+  .product-price {
+    font-size: 1.2rem; font-weight: 700; color: var(--sun);
+  }
+  .product-price span { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+
+  /* ======================== DETAILS ======================== */
+  #details {
+    background: linear-gradient(135deg, var(--sky) 0%, var(--sky-mid) 100%);
+    min-height: auto;
+  }
+  .details-card {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 30px;
+    background: rgba(30,50,84,0.72);
+    border: 1px solid rgba(245,166,35,0.18);
+    border-radius: 8px;
+    padding: 30px;
+  }
+  .details-icon {
+    min-height: 280px;
+    border-radius: 8px;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(245,166,35,0.28), transparent 42%),
+      linear-gradient(135deg, var(--sky-light), var(--sky));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(4rem, 11vw, 8rem);
+  }
+  .details-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .details-kicker {
+    color: var(--sun);
+    font-family: 'Noto Sans Telugu', sans-serif;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .details-copy {
+    color: #CBD5E8;
+    line-height: 1.75;
+    margin-bottom: 22px;
+  }
+  .details-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .details-list li {
+    background: rgba(10,22,40,0.56);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 12px;
+    color: #A8BFDB;
+    font-size: 0.86rem;
+  }
+
+  /* ======================== PAGE 8 – TESTIMONIALS ======================== */
+  #testimonials {
+    background: var(--sky);
+  }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .testimonial-card {
+    background: var(--panel-gray);
+    border-radius: 20px; padding: 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; color: var(--sun); opacity: 0.2;
+    position: absolute; top: 8px; right: 24px; line-height: 1;
+  }
+  .stars { color: var(--sun); font-size: 1rem; margin-bottom: 16px; }
+  .testimonial-card blockquote {
+    color: #CBD5E8; font-size: 0.92rem; line-height: 1.7;
+    margin-bottom: 20px; font-style: italic;
+  }
+  .testimonial-card blockquote .telugu-quote {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    font-style: normal; color: var(--text-muted); font-size: 0.85rem;
+    margin-top: 8px; display: block;
+  }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--sun), var(--solar-deep));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: var(--sky);
+  }
+  .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+  .reviewer-loc { color: var(--text-muted); font-size: 0.78rem; }
+
+  /* ======================== PAGE 9 – FAQ ======================== */
+  #faq {
+    background: var(--sky-mid);
+  }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .faq-item {
+    background: var(--sky);
+    border-radius: 12px; padding: 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+    transition: border-color 0.25s;
+  }
+  .faq-item:hover { border-color: rgba(245,166,35,0.3); }
+  .faq-q { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+  .faq-q-telugu {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    color: var(--sun); font-size: 0.82rem; margin-bottom: 12px; display: block;
+  }
+  .faq-a { color: var(--text-muted); font-size: 0.88rem; line-height: 1.65; }
+
+  /* ======================== PAGE 10 – CONTACT ======================== */
+  #contact {
+    background: linear-gradient(135deg, var(--sky) 0%, var(--sky-mid) 100%);
+    min-height: auto; padding-bottom: 0;
+  }
+  .contact-layout {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px;
+    margin-bottom: 80px;
+  }
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; margin-bottom: 12px;
+  }
+  .contact-telugu {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    color: var(--sun); font-size: 1.2rem; margin-bottom: 32px; font-weight: 600;
+  }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .contact-detail:last-child { border-bottom: none; }
+  .cd-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(245,166,35,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .cd-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; }
+  .cd-value { font-size: 1rem; font-weight: 600; color: var(--white); }
+  .cd-value a { color: var(--white); text-decoration: none; }
+  .cd-value a:hover { color: var(--sun); }
+  .contact-form {
+    background: var(--panel-gray);
+    border-radius: 24px; padding: 40px;
+    border: 1px solid rgba(245,166,35,0.15);
+  }
+  .contact-form h3 {
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 4px;
+  }
+  .contact-form .form-sub {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    color: var(--sun); font-size: 0.9rem; margin-bottom: 28px;
+  }
+  .quote-contact-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .quote-contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    border-radius: 8px;
+    border: 1px solid rgba(245,166,35,0.28);
+    color: var(--white);
+    background: rgba(10,22,40,0.36);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .quote-contact-link:hover {
+    background: rgba(245,166,35,0.15);
+    color: var(--sun);
+    border-color: rgba(245,166,35,0.55);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white); padding: 12px 16px;
+    border-radius: 8px; font-size: 0.95rem;
+    resize: vertical; min-height: 100px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .form-group textarea:focus { outline: none; border-color: var(--sun); }
+  .btn-submit {
+    width: 100%; background: var(--sun); color: var(--sky);
+    border: none; padding: 16px; border-radius: 8px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 8px 30px rgba(245,166,35,0.3);
+  }
+  .btn-submit:hover { background: var(--solar-deep); transform: translateY(-2px); }
+  .btn-submit:disabled {
+    cursor: wait;
+    opacity: 0.72;
+    transform: none;
+  }
+  .form-status {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-top: 14px;
+    min-height: 20px;
+  }
+  .form-status.success { color: var(--leaf); }
+  .form-status.error { color: #FFB4A8; }
+
+  /* FOOTER */
+  footer {
+    background: #060F1D;
+    padding: 40px 8%;
+    border-top: 1px solid rgba(245,166,35,0.2);
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--sun); font-size: 1.2rem;
+  }
+  .footer-telugu {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;
+  }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; }
+  .footer-links a:hover { color: var(--sun); }
+  .footer-copy { color: var(--text-muted); font-size: 0.8rem; text-align: right; }
+
+  /* DIVIDERS */
+  .section-divider {
+    height: 1px; background: linear-gradient(90deg, transparent, rgba(245,166,35,0.3), transparent);
+    margin: 0;
+  }
+
+  /* FLOATING CTA */
+  .float-cta {
+    position: fixed; bottom: 28px; right: 28px; z-index: 99;
+    background: var(--sun); color: var(--sky);
+    padding: 14px 24px; border-radius: 100px;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(245,166,35,0.45);
+    display: flex; align-items: center; gap: 8px;
+    animation: bounce-subtle 3s ease-in-out infinite;
+    transition: all 0.25s;
+  }
+  .float-cta:hover { background: var(--solar-deep); transform: scale(1.05); }
+  @keyframes bounce-subtle {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .hero-visual { display: none; }
+    .dashboard-shell, .subsidy-layout, .calc-wrapper, .contact-layout, .details-card { grid-template-columns: 1fr; }
+    .dashboard-metrics, .details-list { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .form-row, .quote-contact-options { grid-template-columns: 1fr; }
+    section { padding: 100px 5% 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING CTA -->
+<a href="tel:+919441431440" class="float-cta">📞 కాల్ చేయండి</a>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#hero" class="logo">
+    <span class="logo-icon">☀️</span>
+    Solar Consultant
+  </a>
+  <ul>
+    <li><a href="#why-solar">Why Solar</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#subsidy">Subsidy</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#calculator">Savings</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- ===================== PAGE 1: HERO ===================== -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>🌞</span> Certified Solar Experts
+    </div>
+    <h1>Turn the <span class="accent">Sun</span> Into Your Power Bill</h1>
+    <div class="hero-telugu">సూర్యుడిని మీ ఇంటి కరెంట్ బిల్‌గా మార్చండి!</div>
+    <p class="hero-sub">
+      Expert solar panel solutions for homes and businesses across Andhra Pradesh &amp; Telangana.
+      Government subsidies up to ₹78,000 — full service from installation to maintenance.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">🌿 Free Consultation</a>
+      <a href="#calculator" class="btn-outline">Calculate Savings →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Installations Done</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹78K</div>
+        <div class="stat-label">Max Govt. Subsidy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">25yrs</div>
+        <div class="stat-label">Panel Warranty</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Customer Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="sun-ring">
+      <div class="sun-core">☀️</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<section id="dashboard">
+  <div class="section-eyebrow">Business Dashboard • ప్రాజెక్ట్ స్థితి</div>
+  <h2 class="section-title">Track Solar Leads,<br>Projects &amp; Savings</h2>
+  <p class="section-sub">A simple operating view for customers and the team: active installations, subsidy progress, projected savings, and next actions in one place.</p>
+  <div class="dashboard-shell">
+    <div class="dashboard-panel">
+      <h3>Performance Snapshot</h3>
+      <div class="dashboard-metrics">
+        <div class="metric-tile">
+          <div class="metric-label">Active customer inquiries</div>
+          <div class="metric-value">34</div>
+          <div class="metric-note">12 need site surveys this week</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Systems under installation</div>
+          <div class="metric-value">18</div>
+          <div class="metric-note">AP and Telangana combined</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Subsidy amount in process</div>
+          <div class="metric-value">₹12.8L</div>
+          <div class="metric-note">Pending DBT release</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Projected monthly savings</div>
+          <div class="metric-value">₹4.7L</div>
+          <div class="metric-note">Across current pipeline</div>
+        </div>
+      </div>
+      <a class="dashboard-action" href="#calculator">Open Savings Calculator →</a>
+    </div>
+    <div class="dashboard-panel">
+      <h3>Recent Project Status</h3>
+      <div class="project-list">
+        <div class="project-row">
+          <div>
+            <strong>3 kW home rooftop, Vijayawada</strong>
+            <span>Net meter installed, subsidy tracking started</span>
+          </div>
+          <span class="status-pill live">LIVE</span>
+        </div>
+        <div class="project-row">
+          <div>
+            <strong>12 kW shop system, Hyderabad</strong>
+            <span>Panels mounted, inverter commissioning next</span>
+          </div>
+          <span class="status-pill install">INSTALL</span>
+        </div>
+        <div class="project-row">
+          <div>
+            <strong>5 HP farm pump, Nellore</strong>
+            <span>Survey complete, proposal sent to customer</span>
+          </div>
+          <span class="status-pill survey">SURVEY</span>
+        </div>
+      </div>
+      <a class="dashboard-action" href="#contact">Request Project Update →</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== PAGE 2: WHY SOLAR ===================== -->
+<section id="why-solar">
+  <div class="section-eyebrow">Why Go Solar • సోలార్ ఎందుకు?</div>
+  <h2 class="section-title">The Smartest Investment<br>Your Roof Can Make</h2>
+  <p class="section-sub">Solar energy isn't just clean energy — it's your family's financial freedom. Here's why thousands of Telugu families are making the switch today.</p>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">💰</div>
+      <h3>Zero Electricity Bill</h3>
+      <p>Eliminate or drastically reduce your monthly electricity costs. Most customers achieve 70–100% reduction in bills within the first month of installation.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🏛️</div>
+      <h3>Government Subsidy ₹78,000</h3>
+      <p>Claim subsidies up to ₹78,000 from PM Surya Ghar Muft Bijli Yojana. We handle all paperwork and documentation for you.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌿</div>
+      <h3>Eco-Friendly Energy</h3>
+      <p>Switch to 100% clean, renewable, sustainable energy. Reduce your carbon footprint and help protect the environment for future generations.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">📈</div>
+      <h3>Increase Property Value</h3>
+      <p>Solar panels increase your property's market value by 10–20%. A home with solar sells faster and at a premium in today's market.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🔋</div>
+      <h3>Energy Independence</h3>
+      <p>No more power cuts affecting your life. With battery backup options, enjoy uninterrupted power 24×7 regardless of grid failures.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⚡</div>
+      <h3>Sell Back to Grid</h3>
+      <p>Earn money by selling surplus electricity back to the grid through net metering. Turn your rooftop into an income generator.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== PAGE 3: SERVICES ===================== -->
+<section id="services">
+  <div class="section-eyebrow">Our Services • మా సేవలు</div>
+  <h2 class="section-title">Complete Solar Solutions<br>End-to-End</h2>
+  <p class="section-sub">From consultation to commissioning — we handle everything so you don't have to worry about a single thing.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-header">
+        <span class="sicon">🏠</span>
+        <h3>Residential Solar</h3>
+        <div class="telugu-label">గృహ సోలార్ సొల్యూషన్స్</div>
+      </div>
+      <div class="service-body">
+        <p>Custom-designed solar systems for homes of all sizes. We optimize panel placement for maximum generation based on your roof's angle and orientation.</p>
+        <ul class="service-features">
+          <li>1 kW to 10 kW systems</li>
+          <li>On-grid & off-grid options</li>
+          <li>Battery backup systems</li>
+          <li>Smart monitoring app</li>
+          <li>Annual maintenance included</li>
+        </ul>
+        <button class="detail-button" type="button" data-detail="residential">View details</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-header">
+        <span class="sicon">🏭</span>
+        <h3>Commercial Solar</h3>
+        <div class="telugu-label">వ్యాపార సోలార్ సొల్యూషన్స్</div>
+      </div>
+      <div class="service-body">
+        <p>Scale your business with high-capacity solar systems. Reduce operating costs dramatically and qualify for accelerated depreciation tax benefits.</p>
+        <ul class="service-features">
+          <li>10 kW to 500 kW systems</li>
+          <li>Industrial-grade panels</li>
+          <li>ROI in 3–5 years</li>
+          <li>DISCOM connectivity</li>
+          <li>Priority service support</li>
+        </ul>
+        <button class="detail-button" type="button" data-detail="commercial">View details</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-header">
+        <span class="sicon">🛠️</span>
+        <h3>Maintenance & Service</h3>
+        <div class="telugu-label">మెయింటెనెన్స్ & సర్వీస్</div>
+      </div>
+      <div class="service-body">
+        <p>Keep your solar system running at peak efficiency with our certified maintenance team. We offer annual AMC contracts for worry-free ownership.</p>
+        <ul class="service-features">
+          <li>Panel cleaning service</li>
+          <li>Inverter health checkup</li>
+          <li>Performance monitoring</li>
+          <li>Emergency repair</li>
+          <li>Warranty claim support</li>
+        </ul>
+        <button class="detail-button" type="button" data-detail="maintenance">View details</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-header">
+        <span class="sicon">📋</span>
+        <h3>Subsidy Assistance</h3>
+        <div class="telugu-label">సబ్సిడీ సహాయం</div>
+      </div>
+      <div class="service-body">
+        <p>Navigating government subsidy paperwork can be confusing. Our dedicated team manages the entire application process from start to disbursement.</p>
+        <ul class="service-features">
+          <li>PM Surya Ghar scheme</li>
+          <li>Document preparation</li>
+          <li>DISCOM approval help</li>
+          <li>Net metering registration</li>
+          <li>Bank loan facilitation</li>
+        </ul>
+        <button class="detail-button" type="button" data-detail="subsidy">View details</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-header">
+        <span class="sicon">🌾</span>
+        <h3>Agricultural Solar</h3>
+        <div class="telugu-label">వ్యవసాయ సోలార్</div>
+      </div>
+      <div class="service-body">
+        <p>Power your pumps and farm operations with solar. Reduce diesel and electricity costs and irrigate your fields even during power outages.</p>
+        <ul class="service-features">
+          <li>Solar water pumps</li>
+          <li>PM KUSUM scheme support</li>
+          <li>1–10 HP pump systems</li>
+          <li>Drip irrigation integration</li>
+          <li>Rural financing options</li>
+        </ul>
+        <button class="detail-button" type="button" data-detail="agricultural">View details</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-header">
+        <span class="sicon">💡</span>
+        <h3>Solar Consultation</h3>
+        <div class="telugu-label">ఉచిత సలహా సేవ</div>
+      </div>
+      <div class="service-body">
+        <p>Get a free on-site assessment and customized proposal. We analyze your bills, roof space, and energy needs to give you the most cost-effective solution.</p>
+        <ul class="service-features">
+          <li>Free site survey</li>
+          <li>Energy audit report</li>
+          <li>Custom system design</li>
+          <li>ROI projection</li>
+          <li>No-obligation quote</li>
+        </ul>
+        <button class="detail-button" type="button" data-detail="consultation">View details</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== PAGE 4: SUBSIDY ===================== -->
+<section id="subsidy">
+  <div class="section-eyebrow">Government Subsidy • ప్రభుత్వ సబ్సిడీ</div>
+  <h2 class="section-title">Up to ₹78,000 in<br>Government Subsidies</h2>
+  <div class="subsidy-layout">
+    <div class="subsidy-visual">
+      <div class="big-number">₹78,000</div>
+      <div class="big-label">Maximum subsidy per household</div>
+      <div class="subsidy-tiers">
+        <div class="tier">
+          <div>
+            <div class="tier-name">1 kW System</div>
+            <div class="tier-telugu">1 కిలోవాట్ సిస్టమ్</div>
+          </div>
+          <div class="tier-amount">₹30,000</div>
+        </div>
+        <div class="tier">
+          <div>
+            <div class="tier-name">2 kW System</div>
+            <div class="tier-telugu">2 కిలోవాట్ సిస్టమ్</div>
+          </div>
+          <div class="tier-amount">₹60,000</div>
+        </div>
+        <div class="tier">
+          <div>
+            <div class="tier-name">3 kW &amp; Above</div>
+            <div class="tier-telugu">3 కిలోవాట్ మరియు పైన</div>
+          </div>
+          <div class="tier-amount">₹78,000</div>
+        </div>
+      </div>
+    </div>
+    <div class="subsidy-info">
+      <h3 class="section-title" style="font-size:1.6rem; margin-bottom:24px;">PM Surya Ghar Muft Bijli Yojana</h3>
+      <ul>
+        <li>
+          <span class="li-icon">✅</span>
+          <span>Every residential household is eligible for subsidy under PM Surya Ghar Muft Bijli Yojana scheme launched in 2024.</span>
+        </li>
+        <li>
+          <span class="li-icon">✅</span>
+          <span>Subsidies are directly credited to your bank account via DBT (Direct Benefit Transfer) within 30 days of commissioning.</span>
+        </li>
+        <li>
+          <span class="li-icon">✅</span>
+          <span>Low-interest solar loans available from nationalized banks at 7% interest with zero processing fee for eligible customers.</span>
+        </li>
+        <li>
+          <span class="li-icon">✅</span>
+          <span>State-level additional benefits available for SC/ST and BPL households — up to 100% subsidy for qualifying families.</span>
+        </li>
+        <li>
+          <span class="li-icon">✅</span>
+          <span>We handle all documentation, DISCOM approval, portal registration and subsidy tracking on your behalf — completely free of charge.</span>
+        </li>
+        <li>
+          <span class="li-icon">✅</span>
+          <span>Get 300 units of free electricity every month under the free electricity provision of the Muft Bijli scheme.</span>
+        </li>
+      </ul>
+      <div style="margin-top: 32px;">
+        <a href="#contact" class="btn-primary">Claim Your Subsidy Today →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== PAGE 5: PROCESS ===================== -->
+<section id="process">
+  <div class="section-eyebrow">How It Works • ఎలా పని చేస్తుంది</div>
+  <h2 class="section-title" style="text-align:center; margin-bottom:16px;">From Inquiry to<br>Going Solar in 7 Days</h2>
+  <p class="section-sub" style="text-align:center; margin: 0 auto 60px;">Our streamlined process makes going solar simple, fast, and hassle-free.</p>
+  <div class="steps-container">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h3>Free Consultation Call</h3>
+        <span class="step-telugu">ఉచిత సలహా కాల్</span>
+        <p>Call us at +91 9441431440 or fill the contact form. We'll discuss your electricity needs, budget, and answer all your questions within 24 hours.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h3>On-Site Survey</h3>
+        <span class="step-telugu">ఇంటి పరిశీలన</span>
+        <p>Our certified engineer visits your home, measures your roof, checks sun exposure, and reviews your electricity bills to design the perfect system for you.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h3>Custom Proposal</h3>
+        <span class="step-telugu">వ్యక్తిగత ప్రణాళిక</span>
+        <p>We send a detailed proposal showing exact system size, cost, subsidy amount, monthly savings, and payback period tailored to your specific needs.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h3>Subsidy Application</h3>
+        <span class="step-telugu">సబ్సిడీ దరఖాస్తు</span>
+        <p>After you confirm, we file all government subsidy applications on your behalf — PM Surya Ghar portal, DISCOM approval, and net metering registration.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h3>Professional Installation</h3>
+        <span class="step-telugu">నిపుణుల ఇన్‌స్టాలేషన్</span>
+        <p>Our MNRE-certified technicians install your solar system in 1–2 days using premium quality panels, inverters, and mounting structures.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-line"></div>
+      <div class="step-content">
+        <h3>Inspection &amp; Commissioning</h3>
+        <span class="step-telugu">తనిఖీ &amp; కమిషనింగ్</span>
+        <p>DISCOM engineers inspect and commission the system. We install a bi-directional meter for net metering and connect you to the grid officially.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-content">
+        <h3>Start Saving!</h3>
+        <span class="step-telugu">ఆదా ప్రారంభం!</span>
+        <p>Your system is live and generating clean energy! Track production on our app, receive your subsidy in your bank account, and enjoy zero electricity bills.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== PAGE 6: SAVINGS CALCULATOR ===================== -->
+<section id="calculator">
+  <div class="section-eyebrow">Savings Calculator • ఆదా లెక్కలు</div>
+  <h2 class="section-title">How Much Will<br>You Save?</h2>
+  <p class="section-sub">Enter your details below to estimate your solar savings. మీ కరెంట్ బిల్ వివరాలు నమోదు చేయండి.</p>
+  <div class="calc-wrapper">
+    <div class="calc-form">
+      <h3>Enter Your Details</h3>
+      <div class="form-group">
+        <label for="bill">Monthly Electricity Bill (₹) • నెలవారీ బిల్లు</label>
+        <input type="number" id="bill" placeholder="e.g. 2500" value="2500" min="1" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label for="proptype">Property Type • ఆస్తి రకం</label>
+        <select id="proptype">
+          <option>Residential Home</option>
+          <option>Commercial Shop</option>
+          <option>Factory / Industry</option>
+          <option>Agriculture / Farm</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="roof">Roof Area (sq. ft) • పైకప్పు విస్తీర్ణం</label>
+        <input type="number" id="roof" placeholder="e.g. 400" value="400" min="1" inputmode="numeric">
+      </div>
+      <div class="form-group">
+        <label for="state">State • రాష్ట్రం</label>
+        <select id="state">
+          <option>Andhra Pradesh</option>
+          <option>Telangana</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <button class="btn-submit" type="button" id="calculateSavingsBtn">☀️ Calculate My Savings</button>
+    </div>
+    <div class="calc-result" id="calcResult">
+      <h3 style="margin-bottom:24px; font-size:1.3rem;">Your Solar Report</h3>
+      <div class="result-card">
+        <div class="rval" id="rSysSize">2 kW</div>
+        <div class="rlabel">Recommended System Size • సిఫారసు సిస్టమ్ సైజు</div>
+      </div>
+      <div class="result-card">
+        <div class="rval" id="rMonthlySave">₹2,000</div>
+        <div class="rlabel">Estimated Monthly Savings • నెలవారీ ఆదా</div>
+      </div>
+      <div class="result-card">
+        <div class="rval" id="rYearlySave">₹24,000</div>
+        <div class="rlabel">Annual Savings • వార్షిక ఆదా</div>
+      </div>
+      <div class="result-card">
+        <div class="rval" id="rSubsidy">₹60,000</div>
+        <div class="rlabel">Government Subsidy • సర్కార్ సబ్సిడీ</div>
+      </div>
+      <div class="result-card">
+        <div class="rval" id="rPayback">3.5 Years</div>
+        <div class="rlabel">Payback Period • పెట్టుబడి రిటర్న్</div>
+      </div>
+      <p class="form-status" id="calcStatus">Update your bill and roof area, then calculate again.</p>
+      <a href="#contact" class="btn-primary" style="display:block; text-align:center; margin-top:20px;">Get Free Quote Now →</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== PAGE 7: PRODUCTS ===================== -->
+<section id="products">
+  <div class="section-eyebrow">Our Products • మా ఉత్పత్తులు</div>
+  <h2 class="section-title">Premium Solar Products<br>We Install &amp; Trust</h2>
+  <p class="section-sub">We use only top-tier, government-approved solar equipment from globally certified manufacturers.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-banner">🔆</div>
+      <div class="product-info">
+        <h3>Monocrystalline Panels</h3>
+        <div class="product-telugu">మోనో క్రిస్టలైన్ ప్యానెల్స్</div>
+        <p>Highest efficiency (20–23%) solar panels ideal for limited roof space. Excellent low-light performance.</p>
+        <div class="product-price">Starting ₹28,000 <span>per kW</span></div>
+        <button class="detail-button" type="button" data-detail="panels">View details</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-banner">⚡</div>
+      <div class="product-info">
+        <h3>On-Grid Inverters</h3>
+        <div class="product-telugu">ఆన్-గ్రిడ్ ఇన్వర్టర్లు</div>
+        <p>Export surplus energy to the grid and earn credits. Smart monitoring with mobile app. 5-year warranty.</p>
+        <div class="product-price">Starting ₹12,000 <span>per unit</span></div>
+        <button class="detail-button" type="button" data-detail="inverters">View details</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-banner">🔋</div>
+      <div class="product-info">
+        <h3>Lithium Battery Backup</h3>
+        <div class="product-telugu">లిథియం బ్యాటరీ బ్యాకప్</div>
+        <p>Store excess solar power for night use or power cuts. 10-year life cycle with 95% efficiency.</p>
+        <div class="product-price">Starting ₹45,000 <span>per unit</span></div>
+        <button class="detail-button" type="button" data-detail="battery">View details</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-banner">🏗️</div>
+      <div class="product-info">
+        <h3>Mounting Structures</h3>
+        <div class="product-telugu">మౌంటింగ్ స్ట్రక్చర్లు</div>
+        <p>Hot-dip galvanized steel structures designed for wind speeds up to 150 km/h. 20-year durability.</p>
+        <div class="product-price">Starting ₹8,000 <span>per kW</span></div>
+        <button class="detail-button" type="button" data-detail="mounting">View details</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-banner">📱</div>
+      <div class="product-info">
+        <h3>Solar Monitoring System</h3>
+        <div class="product-telugu">సోలార్ మానిటరింగ్ యాప్</div>
+        <p>Real-time tracking of power generation, consumption, and savings via smartphone app. 24/7 alerts.</p>
+        <div class="product-price">Included <span>free with installation</span></div>
+        <button class="detail-button" type="button" data-detail="monitoring">View details</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-banner">💧</div>
+      <div class="product-info">
+        <h3>Solar Water Pumps</h3>
+        <div class="product-telugu">సోలార్ వాటర్ పంపులు</div>
+        <p>DC and AC solar pumps from 1–10 HP for agricultural and domestic water supply. PM KUSUM eligible.</p>
+        <div class="product-price">Starting ₹35,000 <span>per unit</span></div>
+        <button class="detail-button" type="button" data-detail="pumps">View details</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== DETAILS PAGE ===================== -->
+<section id="details">
+  <div class="section-eyebrow">Details Page • పూర్తి వివరాలు</div>
+  <h2 class="section-title">Selected Solar Solution</h2>
+  <p class="section-sub">Choose any service or product card above to see the full details here.</p>
+  <div class="details-card">
+    <div class="details-icon" id="detailsIcon">🏠</div>
+    <div class="details-content">
+      <h3 id="detailsTitle">Residential Solar</h3>
+      <div class="details-kicker" id="detailsKicker">గృహ సోలార్ సొల్యూషన్స్</div>
+      <p class="details-copy" id="detailsCopy">Custom rooftop solar systems for homes, designed around your electricity bill, roof size, and subsidy eligibility.</p>
+      <ul class="details-list" id="detailsList">
+        <li>Free site survey</li>
+        <li>1 kW to 10 kW sizing</li>
+        <li>Subsidy documentation</li>
+        <li>Monitoring and maintenance</li>
+      </ul>
+      <a href="#contact" class="btn-primary">Ask About This Solution →</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== PAGE 8: TESTIMONIALS ===================== -->
+<section id="testimonials">
+  <div class="section-eyebrow">Customers Say • మా కస్టమర్లు చెప్పేది</div>
+  <h2 class="section-title">500+ Happy Families<br>Across Andhra &amp; Telangana</h2>
+  <p class="section-sub">Real stories from real customers who made the switch to solar with us.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        My ₹3,200 monthly electricity bill has dropped to almost zero! The installation was completed in just 2 days and the team was very professional.
+        <span class="telugu-quote">నా నెలవారీ కరెంట్ బిల్లు దాదాపు సున్నాకి వచ్చింది. చాలా సంతోషంగా ఉన్నాను!</span>
+      </blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">RK</div>
+        <div>
+          <div class="reviewer-name">Ravi Kumar</div>
+          <div class="reviewer-loc">Vijayawada, AP — 3 kW Residential</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        The subsidy process was handled completely by the Solar Consultant team. I received ₹78,000 subsidy in my account within 30 days. Excellent service!
+        <span class="telugu-quote">సబ్సిడీ ప్రక్రియ మొత్తం వారే చేశారు. 30 రోజుల్లో ₹78,000 నా ఖాతాలో జమయింది!</span>
+      </blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">LP</div>
+        <div>
+          <div class="reviewer-name">Lakshmi Prasad</div>
+          <div class="reviewer-loc">Hyderabad, TS — 5 kW Commercial</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        I was skeptical at first, but the ROI calculation they showed was accurate. My factory's power costs dropped by 65% and I'm already in profit in year 4!
+        <span class="telugu-quote">నా ఫ్యాక్టరీ కరెంట్ ఖర్చులు 65% తగ్గాయి. 4వ సంవత్సరంలోనే లాభంలో ఉన్నాను!</span>
+      </blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">SR</div>
+        <div>
+          <div class="reviewer-name">Suresh Reddy</div>
+          <div class="reviewer-loc">Guntur, AP — 50 kW Industrial</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        Solar water pump changed my farming life. No more diesel costs, no waiting for grid electricity. I can irrigate anytime I need, even at night with battery backup.
+        <span class="telugu-quote">సోలార్ వాటర్ పంప్ నా వ్యవసాయ జీవితాన్ని మార్చింది. డీజిల్ ఖర్చులు మొత్తం తగ్గాయి!</span>
+      </blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">VN</div>
+        <div>
+          <div class="reviewer-name">Venkata Naidu</div>
+          <div class="reviewer-loc">Nellore, AP — 5 HP Solar Pump</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        Best decision for my apartment complex. All 24 flats now share solar power. Common area electricity bills are completely eliminated. Worth every rupee!
+        <span class="telugu-quote">మా అపార్ట్‌మెంట్ కాంప్లెక్స్ కోసం చాలా మంచి నిర్ణయం. కామన్ ఏరియా బిల్లు పూర్తిగా తగ్గింది!</span>
+      </blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">MB</div>
+        <div>
+          <div class="reviewer-name">Murali Babu</div>
+          <div class="reviewer-loc">Tirupati, AP — 20 kW Apartment</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        The monitoring app is fantastic. I can see exactly how much my solar panels are generating every minute. Customer support is always available and helpful.
+        <span class="telugu-quote">మానిటరింగ్ యాప్ అద్భుతంగా ఉంది. ప్రతి నిమిషం ఎంత కరెంట్ ఉత్పత్తి అవుతుందో చూడవచ్చు!</span>
+      </blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">PS</div>
+        <div>
+          <div class="reviewer-name">Padma Srinivas</div>
+          <div class="reviewer-loc">Warangal, TS — 4 kW Residential</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== PAGE 9: FAQ ===================== -->
+<section id="faq">
+  <div class="section-eyebrow">FAQ • తరచుగా అడిగే ప్రశ్నలు</div>
+  <h2 class="section-title" style="text-align:center; margin-bottom:16px;">Your Questions,<br>Answered</h2>
+  <p class="section-sub" style="text-align:center; margin:0 auto 50px;">Everything you need to know before going solar.</p>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-q">How much does a solar system cost?</div>
+      <span class="faq-q-telugu">సోలార్ సిస్టమ్ ఖర్చు ఎంత?</span>
+      <div class="faq-a">A 1 kW system costs approximately ₹60,000–70,000 before subsidy. With government subsidy of up to ₹78,000, a 3 kW system can cost as low as ₹1.2 lakhs net after deduction.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long does installation take?</div>
+      <span class="faq-q-telugu">ఇన్‌స్టాలేషన్‌కి ఎంత సమయం పడుతుంది?</span>
+      <div class="faq-a">Typical residential installation is completed within 1–2 working days. DISCOM commissioning and net meter installation takes 7–15 days after installation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What happens during a power cut?</div>
+      <span class="faq-q-telugu">కరెంట్ పోతే ఏమవుతుంది?</span>
+      <div class="faq-a">Standard on-grid systems shut down during power cuts for safety. With a battery backup system or hybrid inverter, you can continue running your home even during grid failures.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is my roof suitable for solar?</div>
+      <span class="faq-q-telugu">నా పైకప్పు సోలార్‌కి అనుకూలంగా ఉంటుందా?</span>
+      <div class="faq-a">Most RCC, tile, and sheet roofs are suitable. A south-facing roof is ideal. We conduct a free site survey to evaluate your specific roof and give recommendations.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is the lifespan of solar panels?</div>
+      <span class="faq-q-telugu">సోలార్ ప్యానెల్స్ ఎంత కాలం పనిచేస్తాయి?</span>
+      <div class="faq-a">Quality solar panels have a performance warranty of 25 years and a product warranty of 10–12 years. Most panels continue generating power for 30+ years with minimal degradation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How does net metering work?</div>
+      <span class="faq-q-telugu">నెట్ మీటరింగ్ ఎలా పని చేస్తుంది?</span>
+      <div class="faq-a">Excess solar energy you generate is exported to the grid and credited to your account at the feed-in tariff rate. Your monthly bill deducts these credits from consumption charges.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I get a loan for solar installation?</div>
+      <span class="faq-q-telugu">సోలార్ కోసం లోన్ తీసుకోవచ్చా?</span>
+      <div class="faq-a">Yes! Solar loans are available from SBI, Canara Bank, and other nationalized banks at 7% interest under PM Surya Ghar scheme. We help you with the loan application process.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do panels work in cloudy weather?</div>
+      <span class="faq-q-telugu">మేఘావృతమైన వాతావరణంలో పని చేస్తాయా?</span>
+      <div class="faq-a">Yes, modern solar panels generate electricity even on cloudy days — typically at 10–25% efficiency. South India's climate is excellent for solar with 300+ sunny days per year on average.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ===================== PAGE 10: CONTACT ===================== -->
+<section id="contact">
+  <div class="section-eyebrow">Contact Us • మాతో సంప్రదించండి</div>
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2>Let's Power Your<br>Home With the Sun</h2>
+      <div class="contact-telugu">మీ ఇల్లు, మీ వ్యాపారం — మా బాధ్యత! 💚</div>
+      <div class="contact-detail">
+        <div class="cd-icon">📞</div>
+        <div>
+          <div class="cd-label">Call / WhatsApp • కాల్ చేయండి</div>
+          <div class="cd-value"><a href="tel:+919441431440">+91 94414 31440</a></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">📧</div>
+        <div>
+          <div class="cd-label">Email • ఇమెయిల్</div>
+          <div class="cd-value"><a href="mailto:solarconsultant8@gmail.com">solarconsultant8@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">⏰</div>
+        <div>
+          <div class="cd-label">Working Hours • పని వేళలు</div>
+          <div class="cd-value">Mon–Sat: 8:00 AM – 7:00 PM</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="cd-icon">📍</div>
+        <div>
+          <div class="cd-label">Service Area • సేవా ప్రాంతం</div>
+          <div class="cd-value">Andhra Pradesh & Telangana</div>
+        </div>
+      </div>
+      <div style="margin-top: 40px; padding: 24px; background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.25); border-radius: 12px;">
+        <div style="font-size: 0.85rem; color: var(--sun); font-weight: 600; margin-bottom: 8px;">🎁 Free Offer • ఉచిత ఆఫర్</div>
+        <div style="font-size: 0.95rem; color: #CBD5E8; line-height: 1.6;">First 10 customers this month get a FREE energy audit worth ₹2,000 and a 2-year extended warranty at no extra cost!</div>
+        <div style="font-family: 'Noto Sans Telugu', sans-serif; font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">ఈ నెల మొదటి 10 మంది కస్టమర్లకు ఉచిత ఎనర్జీ ఆడిట్!</div>
+      </div>
+    </div>
+    <form class="contact-form" name="solar-quote" method="POST" action="/?success=true#contact" data-netlify="true" netlify-honeypot="bot-field" id="quoteForm" accept-charset="UTF-8">
+      <input type="hidden" name="form-name" value="solar-quote">
+      <input type="hidden" name="subject" value="New free solar quote request">
+      <p style="display:none;">
+        <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+      </p>
+      <h3>Get a Free Quote</h3>
+      <div class="form-sub">ఉచిత కోట్ కోసం ఇప్పుడే అభ్యర్థించండి</div>
+      <div class="quote-contact-options" aria-label="Direct contact options">
+        <a class="quote-contact-link" href="tel:+919441431440">📞 Call +91 94414 31440</a>
+        <a class="quote-contact-link" href="https://wa.me/919441431440?text=I%20need%20a%20free%20solar%20quote" target="_blank" rel="noopener">💬 WhatsApp Quote</a>
+        <a class="quote-contact-link" href="mailto:solarconsultant8@gmail.com?subject=Free%20Solar%20Quote%20Request">📧 Email Quote Request</a>
+        <a class="quote-contact-link" href="#calculator">☀️ Check Savings First</a>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="quoteName">Your Name • పేరు</label>
+          <input type="text" id="quoteName" name="name" placeholder="Full name" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="quotePhone">Phone Number • ఫోన్ నంబర్</label>
+          <input type="tel" id="quotePhone" name="phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="quoteEmail">Email Address • ఇమెయిల్</label>
+        <input type="email" id="quoteEmail" name="email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="quotePropertyType">Property Type • ఆస్తి రకం</label>
+          <select id="quotePropertyType" name="property_type">
+            <option>Residential Home</option>
+            <option>Commercial</option>
+            <option>Agriculture</option>
+            <option>Industrial</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="quoteMonthlyBill">Monthly Bill (₹) • నెలవారీ బిల్లు</label>
+          <input type="number" id="quoteMonthlyBill" name="monthly_bill" placeholder="e.g. 3000" min="0" inputmode="numeric">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="quoteLocation">Your Location • మీ స్థానం</label>
+        <input type="text" id="quoteLocation" name="location" placeholder="City, District, State" autocomplete="address-level2" required>
+      </div>
+      <div class="form-group">
+        <label for="quoteMessage">Message (Optional) • సందేశం</label>
+        <textarea id="quoteMessage" name="message" placeholder="Any specific requirements or questions..."></textarea>
+      </div>
+      <button class="btn-submit" type="submit" id="quoteSubmit">☀️ Get My Free Solar Quote</button>
+      <p class="form-status" id="formStatus">We'll contact you within 2 hours • 2 గంటలలో కాల్ చేస్తాము</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">☀️ Solar Consultant</div>
+      <div class="footer-telugu">సూర్యశక్తి నిపుణులు — AP & Telangana</div>
+    </div>
+    <div class="footer-links">
+      <a href="#hero">Home</a>
+      <a href="#services">Services</a>
+      <a href="#subsidy">Subsidy</a>
+      <a href="#calculator">Savings</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">
+      <div>📞 +91 94414 31440</div>
+      <div style="margin-top:4px;">📧 solarconsultant8@gmail.com</div>
+      <div style="margin-top:8px; font-size:0.72rem; opacity:0.6;">© 2025 Solar Consultant. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const detailContent = {
+    residential: {
+      icon: '🏠',
+      title: 'Residential Solar',
+      kicker: 'గృహ సోలార్ సొల్యూషన్స్',
+      copy: 'Custom rooftop systems for homes, apartments, and villas. We match the system size to your bill, roof area, appliance load, and subsidy eligibility so the proposal is practical before installation begins.',
+      points: ['1 kW to 10 kW rooftop systems', 'On-grid, hybrid, and battery-ready options', 'PM Surya Ghar subsidy support', '25-year panel performance warranty']
+    },
+    commercial: {
+      icon: '🏭',
+      title: 'Commercial Solar',
+      kicker: 'వ్యాపార సోలార్ సొల్యూషన్స్',
+      copy: 'High-output systems for shops, offices, warehouses, and industrial buildings. The design focuses on daytime load reduction, lower operating cost, and predictable payback.',
+      points: ['10 kW to 500 kW capacity planning', 'Load analysis and ROI projection', 'DISCOM approval coordination', 'Priority service support']
+    },
+    maintenance: {
+      icon: '🛠️',
+      title: 'Maintenance & Service',
+      kicker: 'మెయింటెనెన్స్ & సర్వీస్',
+      copy: 'Prevent generation loss with scheduled cleaning, inverter checks, wiring inspection, monitoring review, and fast repair support for existing solar systems.',
+      points: ['Panel cleaning and inspection', 'Inverter health diagnosis', 'Generation report review', 'Warranty claim assistance']
+    },
+    subsidy: {
+      icon: '📋',
+      title: 'Subsidy Assistance',
+      kicker: 'సబ్సిడీ సహాయం',
+      copy: 'End-to-end help for subsidy paperwork, portal filing, DISCOM approvals, net metering, and release tracking so customers do not have to manage confusing documentation.',
+      points: ['PM Surya Ghar application help', 'Document checklist and filing', 'Net metering coordination', 'Bank loan facilitation']
+    },
+    agricultural: {
+      icon: '🌾',
+      title: 'Agricultural Solar',
+      kicker: 'వ్యవసాయ సోలార్',
+      copy: 'Solar pump and farm power systems for irrigation, borewell operation, and rural energy needs. Suitable for farmers looking to reduce diesel and grid dependency.',
+      points: ['1 HP to 10 HP pump support', 'DC and AC pump options', 'PM KUSUM guidance', 'Drip irrigation integration']
+    },
+    consultation: {
+      icon: '💡',
+      title: 'Solar Consultation',
+      kicker: 'ఉచిత సలహా సేవ',
+      copy: 'A practical first step for customers who want clear numbers before committing. We review bills, roof dimensions, location, budget, and expected savings.',
+      points: ['Free site survey', 'Energy audit report', 'Custom system design', 'No-obligation quote']
+    },
+    panels: {
+      icon: '🔆',
+      title: 'Monocrystalline Panels',
+      kicker: 'మోనో క్రిస్టలైన్ ప్యానెల్స్',
+      copy: 'Premium high-efficiency panels for rooftops where space matters. They perform well in hot climates and keep generation stable across the year.',
+      points: ['20-23% efficiency range', 'Strong low-light performance', 'Government-approved brands', '25-year performance warranty']
+    },
+    inverters: {
+      icon: '⚡',
+      title: 'On-Grid Inverters',
+      kicker: 'ఆన్-గ్రిడ్ ఇన్వర్టర్లు',
+      copy: 'Reliable grid-connected inverters that convert solar generation into usable AC power and support net metering for exported electricity.',
+      points: ['Smart monitoring support', 'Grid export ready', '5-year standard warranty', 'Sized to match system capacity']
+    },
+    battery: {
+      icon: '🔋',
+      title: 'Lithium Battery Backup',
+      kicker: 'లిథియం బ్యాటరీ బ్యాకప్',
+      copy: 'Battery storage for customers who need power during outages or want to use saved solar energy after sunset.',
+      points: ['Long cycle life', 'Fast charging support', 'Hybrid inverter compatible', 'Backup for essential loads']
+    },
+    mounting: {
+      icon: '🏗️',
+      title: 'Mounting Structures',
+      kicker: 'మౌంటింగ్ స్ట్రక్చర్లు',
+      copy: 'Durable rooftop structures built for local wind and weather conditions, with panel angles selected for better generation.',
+      points: ['Galvanized steel construction', 'Wind-resistant design', 'Roof-safe installation', 'Optimized panel tilt']
+    },
+    monitoring: {
+      icon: '📱',
+      title: 'Solar Monitoring System',
+      kicker: 'సోలార్ మానిటరింగ్ యాప్',
+      copy: 'Track generation, savings, inverter status, and alerts from a mobile dashboard so system performance stays visible after installation.',
+      points: ['Live generation tracking', 'Savings visibility', 'Fault alerts', 'Customer support reference data']
+    },
+    pumps: {
+      icon: '💧',
+      title: 'Solar Water Pumps',
+      kicker: 'సోలార్ వాటర్ పంపులు',
+      copy: 'Solar-powered water pumping for farms and domestic use, reducing diesel costs and dependency on irregular power supply.',
+      points: ['1 HP to 10 HP capacity', 'DC and AC pump models', 'Farm and domestic use', 'PM KUSUM eligible options']
+    }
+  };
+
+  function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  }
+
+  function showDetails(key) {
+    const item = detailContent[key] || detailContent.residential;
+    const detailsList = document.getElementById('detailsList');
+    const detailsSection = document.getElementById('details');
+
+    setText('detailsIcon', item.icon);
+    setText('detailsTitle', item.title);
+    setText('detailsKicker', item.kicker);
+    setText('detailsCopy', item.copy);
+
+    if (detailsList) {
+      detailsList.replaceChildren(...item.points.map((point) => {
+        const listItem = document.createElement('li');
+        listItem.textContent = point;
+        return listItem;
+      }));
+    }
+
+    if (detailsSection) {
+      history.replaceState(null, '', '#details');
+      detailsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.querySelectorAll('[data-detail]').forEach((button) => {
+    button.addEventListener('click', () => showDetails(button.dataset.detail));
+  });
+
+  function calculateSavings() {
+    const billInput = document.getElementById('bill');
+    const roofInput = document.getElementById('roof');
+    const calcStatus = document.getElementById('calcStatus');
+    if (!billInput || !roofInput || !calcStatus) return;
+
+    const bill = parseFloat(billInput.value);
+    const roof = parseFloat(roofInput.value);
+
+    if (!Number.isFinite(bill) || bill <= 0) {
+      calcStatus.textContent = 'Please enter a valid monthly electricity bill. సరైన నెలవారీ బిల్లు నమోదు చేయండి.';
+      calcStatus.className = 'form-status error';
+      billInput.focus();
+      return;
+    }
+
+    if (!Number.isFinite(roof) || roof <= 0) {
+      calcStatus.textContent = 'Please enter a valid roof area. సరైన పైకప్పు విస్తీర్ణం నమోదు చేయండి.';
+      calcStatus.className = 'form-status error';
+      roofInput.focus();
+      return;
+    }
+
+    const kw = Math.min(Math.round(bill / 1200), Math.floor(roof / 100));
+    const finalKw = Math.max(1, kw);
+
+    const monthlySave = Math.round(bill * 0.85);
+    const yearlySave = monthlySave * 12;
+    const subsidy = finalKw >= 3 ? 78000 : finalKw === 2 ? 60000 : 30000;
+    const systemCost = finalKw * 65000;
+    const netCost = systemCost - subsidy;
+    const payback = (netCost / yearlySave).toFixed(1);
+
+    setText('rSysSize', finalKw + ' kW');
+    setText('rMonthlySave', '₹' + monthlySave.toLocaleString('en-IN'));
+    setText('rYearlySave', '₹' + yearlySave.toLocaleString('en-IN'));
+    setText('rSubsidy', '₹' + subsidy.toLocaleString('en-IN'));
+    setText('rPayback', payback + ' Years');
+    calcStatus.textContent = 'Savings estimate updated. మీ ఆదా అంచనా నవీకరించబడింది.';
+    calcStatus.className = 'form-status success';
+  }
+
+  const calculateSavingsBtn = document.getElementById('calculateSavingsBtn');
+  if (calculateSavingsBtn) {
+    calculateSavingsBtn.addEventListener('click', calculateSavings);
+  }
+
+  const quoteForm = document.getElementById('quoteForm');
+  const formStatus = document.getElementById('formStatus');
+  const quoteSubmit = document.getElementById('quoteSubmit');
+
+  if (formStatus && window.location.search.includes('success=true')) {
+    formStatus.textContent = 'Thank you! We will contact you within 2 hours. ధన్యవాదాలు!';
+    formStatus.className = 'form-status success';
+  }
+
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', (event) => {
+      if (!quoteForm.checkValidity()) {
+        event.preventDefault();
+        quoteForm.reportValidity();
+        return;
+      }
+
+      if (formStatus) {
+        formStatus.textContent = 'Sending your quote request...';
+        formStatus.className = 'form-status';
+      }
+      if (quoteSubmit) {
+        quoteSubmit.disabled = true;
+        quoteSubmit.textContent = 'Sending...';
+      }
+    });
+  }
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('nav ul li a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#F5A623' : '';
+    });
+  });
+
+  // Calculate on load
+  calculateSavings();
+</script>
+</body>
+</html>
